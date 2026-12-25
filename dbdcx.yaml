@@ -3,7 +3,7 @@ title: "NOAA: Space Weather"
 description: >
   The planetary K index of geomagnetic activity, observed and forecast, and the alerts of the Space Weather Prediction
   Center of NOAA.
-version: 0.0.1
+version: 0.0.2
 logo:
   light_theme: logo/light.svg
   dark_theme: logo/dark.svg
