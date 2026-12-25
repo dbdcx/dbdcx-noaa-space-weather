@@ -1,0 +1,14 @@
+[
+ {
+  "time_tag": "2026-12-18T00:00:00",
+  "kp": 0.33,
+  "observed": "observed",
+  "noaa_scale": null
+ },
+ {
+  "time_tag": "2026-12-18T03:00:00",
+  "kp": 1.0,
+  "observed": "observed",
+  "noaa_scale": null
+ }
+]

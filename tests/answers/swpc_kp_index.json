@@ -1,0 +1,14 @@
+[
+ {
+  "time_tag": "2026-12-18T00:00:00",
+  "Kp": 0.33,
+  "a_running": 2,
+  "station_count": 7
+ },
+ {
+  "time_tag": "2026-12-18T03:00:00",
+  "Kp": 1.0,
+  "a_running": 4,
+  "station_count": 8
+ }
+]

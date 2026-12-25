@@ -1,0 +1,52 @@
+name: noaa-space-weather
+title: "NOAA: Space Weather"
+description: >
+  The planetary K index of geomagnetic activity, observed and forecast, and the alerts of the Space Weather Prediction
+  Center of NOAA.
+version: 0.0.1
+logo:
+  light_theme: logo/light.svg
+  dark_theme: logo/dark.svg
+  monochrome: logo/monochrome.svg
+
+functions:
+  - name: swpc_kp_index
+    kind: table
+    description: "Planetary K index, last 7 days."
+    parameters: []
+
+  - name: swpc_kp_forecast
+    kind: table
+    description: "Planetary K index: observed and 3-day forecast."
+    parameters: []
+
+  - name: swpc_alerts
+    kind: table
+    description: "Space weather alerts, watches and warnings."
+    parameters: []
+
+examples:
+  - title: "Planetary K index, last 7 days"
+    description: The first 10 rows.
+    function: swpc_kp_index
+    statements:
+      - |
+        SELECT *
+        FROM swpc_kp_index()
+        LIMIT 10
+  - title: "Planetary K index: observed and 3-day forecast"
+    description: The first 10 rows.
+    function: swpc_kp_forecast
+    statements:
+      - |
+        SELECT *
+        FROM swpc_kp_forecast()
+        LIMIT 10
+  - title: "Space weather alerts, watches and warnings"
+    description: The first 10 rows.
+    function: swpc_alerts
+    statements:
+      - |
+        SELECT *
+        FROM swpc_alerts()
+        LIMIT 10
