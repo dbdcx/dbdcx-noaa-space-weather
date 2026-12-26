@@ -5,7 +5,7 @@ use std::cell::RefCell;
 use std::sync::LazyLock;
 
 use dbdcx::arrow_array::cast::AsArray;
-use dbdcx::arrow_array::types::Int64Type;
+use dbdcx::arrow_array::types::{Int64Type, TimestampMicrosecondType};
 use dbdcx::arrow_array::{Array, RecordBatch};
 use dbdcx::arrow_schema::DataType;
 use dbdcx_driver::{Argument, Call, Extension, Host, HttpRequest, HttpResponse, Kind, Output, Result};
@@ -74,6 +74,11 @@ fn column(output: &Output, name: &str) -> Vec<String> {
             .clone();
         let value = move |row| match column.data_type() {
             _ if column.is_null(row) => "NULL".to_owned(),
+            DataType::Timestamp(_, _) => column
+                .as_primitive::<TimestampMicrosecondType>()
+                .value_as_datetime(row)
+                .unwrap()
+                .to_string(),
             DataType::Int64 => column.as_primitive::<Int64Type>().value(row).to_string(),
             _ => column.as_string::<i32>().value(row).to_owned(),
         };
@@ -106,7 +111,7 @@ fn reads_swpc_kp_index() {
         "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
         "swpc_kp_index.json",
         &[
-            ("time_tag", &["2026-12-18T00:00:00", "2026-12-18T03:00:00"]),
+            ("time_tag", &["2026-12-18 00:00:00", "2026-12-18 03:00:00"]),
             ("a_running", &["2", "4"]),
             ("station_count", &["7", "8"]),
         ],
@@ -121,7 +126,7 @@ fn reads_swpc_kp_forecast() {
         "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json",
         "swpc_kp_forecast.json",
         &[
-            ("time_tag", &["2026-12-18T00:00:00", "2026-12-18T03:00:00"]),
+            ("time_tag", &["2026-12-18 00:00:00", "2026-12-18 03:00:00"]),
             ("observed", &["observed", "observed"]),
         ],
     );

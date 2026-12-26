@@ -31,7 +31,7 @@ SELECT * FROM swpc_kp_index() LIMIT 10
 
 | Column | Type | |
 | --- | --- | --- |
-| `time_tag` | varchar | Start of the 3-hour period, UTC. |
+| `time_tag` | timestamp with time zone | Start of the 3-hour period, UTC. |
 | `Kp` | double | Planetary K index, 0 (quiet) to 9 (extreme storm). 5 and above is a geomagnetic storm (G1 to G5 on NOAA's scale). |
 | `a_running` | bigint | Running A index: the linear equivalent of the K indices of the last 24 hours. |
 | `station_count` | bigint | Number of observatories behind the value. |
@@ -46,7 +46,7 @@ SELECT * FROM swpc_kp_forecast() LIMIT 10
 
 | Column | Type | |
 | --- | --- | --- |
-| `time_tag` | varchar | Start of the 3-hour period, UTC. |
+| `time_tag` | timestamp with time zone | Start of the 3-hour period, UTC. |
 | `kp` | double | Planetary K index, 0 to 9. |
 | `observed` | varchar | observed, estimated or predicted. |
 | `noaa_scale` | varchar | NOAA geomagnetic storm level, G1 (minor) to G5 (extreme); NULL below storm level. |
@@ -62,7 +62,7 @@ SELECT * FROM swpc_alerts() LIMIT 10
 | Column | Type | |
 | --- | --- | --- |
 | `product_id` | varchar | Code of the product, e.g. K04A (K index of 4, alert). |
-| `issue_datetime` | varchar | When it was issued, UTC. |
+| `issue_datetime` | timestamp with time zone | When it was issued, UTC. |
 | `message` | varchar | Full text of the message. |
 
 ## How it reads

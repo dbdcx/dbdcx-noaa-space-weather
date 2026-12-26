@@ -12,7 +12,7 @@ pub struct KpIndex;
 
 impl Source for KpIndex {
     const COLUMNS: &'static [Column] = &[
-        ("time_tag", Type::Varchar),
+        ("time_tag", Type::Timestamp),
         ("Kp", Type::Double),
         ("a_running", Type::BigInt),
         ("station_count", Type::BigInt),
@@ -30,7 +30,7 @@ pub struct KpForecast;
 
 impl Source for KpForecast {
     const COLUMNS: &'static [Column] = &[
-        ("time_tag", Type::Varchar),
+        ("time_tag", Type::Timestamp),
         ("kp", Type::Double),
         ("observed", Type::Varchar),
         ("noaa_scale", Type::Varchar),
@@ -49,7 +49,7 @@ pub struct Alerts;
 impl Source for Alerts {
     const COLUMNS: &'static [Column] = &[
         ("product_id", Type::Varchar),
-        ("issue_datetime", Type::Varchar),
+        ("issue_datetime", Type::Timestamp),
         ("message", Type::Varchar),
     ];
 
